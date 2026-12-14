@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import time
 from datetime import datetime, timezone
+from urllib.parse import urlparse
 
 from flask import Blueprint, Response, current_app, jsonify, request
 
@@ -72,10 +73,32 @@ def health() -> tuple[Response, int]:
     )
 
 
+def _is_same_origin() -> bool:
+    """Reject cross-origin POST /api/chat calls when Origin or Referer is present."""
+    origin = request.headers.get("Origin", "").strip()
+    referer = request.headers.get("Referer", "").strip()
+    source = origin or referer
+    if not source:
+        return True
+    parsed_source = urlparse(source)
+    if not parsed_source.netloc:
+        return False
+    return parsed_source.netloc.lower() == (request.host or "").lower()
+
+
 @api_bp.post("/chat")
 def chat() -> tuple[Response, int] | tuple[Response, int, dict[str, str]]:
     """Validate a chat turn, route it to the active AI/demo provider, and return the reply."""
     started = time.monotonic()
+
+    if current_app.config.get("ENFORCE_SAME_ORIGIN") and not _is_same_origin():
+        logger.warning("Blocked cross-origin /api/chat request")
+        return _error_response(
+            "FORBIDDEN_ORIGIN",
+            "Cross-origin requests are not allowed.",
+            403,
+            retryable=False,
+        )
 
     limiter = current_app.extensions.get("rate_limiter")
     if limiter is not None:

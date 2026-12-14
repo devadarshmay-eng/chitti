@@ -58,7 +58,9 @@ def create_app(test_config: Mapping[str, Any] | None = None) -> Flask:
     flask_app.config.update(cfg)
 
     flask_app.extensions["rate_limiter"] = SlidingWindowRateLimiter(
-        limit_per_minute=flask_app.config["RATE_LIMIT_PER_MINUTE"]
+        limit_per_minute=flask_app.config["RATE_LIMIT_PER_MINUTE"],
+        limit_per_hour=flask_app.config["RATE_LIMIT_PER_HOUR"],
+        daily_global_limit=flask_app.config["DAILY_GLOBAL_LIMIT"],
     )
 
     register_blueprints(flask_app)

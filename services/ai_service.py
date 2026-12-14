@@ -99,10 +99,14 @@ def _call_gemini(
         contents.append({"role": gemini_role, "parts": [{"text": turn["content"]}]})
     contents.append({"role": "user", "parts": [{"text": message}]})
 
+    max_output_tokens = int(config.get("AI_MAX_OUTPUT_TOKENS", 600))
     payload = {
         "systemInstruction": {"parts": [{"text": CHITTI_SYSTEM_PROMPT}]},
         "contents": contents,
-        "generationConfig": {"temperature": 0.7},
+        "generationConfig": {
+            "temperature": 0.7,
+            "maxOutputTokens": max_output_tokens,
+        },
     }
 
     try:
@@ -190,10 +194,12 @@ def _call_openai(
         messages.append({"role": turn["role"], "content": turn["content"]})
     messages.append({"role": "user", "content": message})
 
+    max_output_tokens = int(config.get("AI_MAX_OUTPUT_TOKENS", 600))
     payload = {
         "model": model,
         "messages": messages,
         "temperature": 0.7,
+        "max_tokens": max_output_tokens,
     }
 
     try:

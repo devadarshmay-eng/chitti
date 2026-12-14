@@ -173,9 +173,11 @@ For the full multi-viewport overview (`1440px`, `1280px`, `768px`, `390px`, `360
 ![Chitti Multi-Viewport Contact Sheet](qa/screenshots/contact-sheet.png)
 
 ### Live Walkthrough Video
-A full screen-recorded walkthrough of Chitti running live (`gemini-3.5-flash-lite`)—covering starter prompts, multi-turn conversation, Python code copying, history switching, error/retry recovery, clear dialog, and mobile drawer responsiveness—is available in the repository:
+A full screen-recorded walkthrough of Chitti running live (`gemini-3.5-flash-lite`)—covering starter prompts, multi-turn conversation, Python code copying, history switching, error/retry recovery, clear dialog, and mobile drawer responsiveness—is embedded below (click the preview to open the full-resolution MP4):
 
-- [Watch / Download Demo Video (`demo/chitti-demo.mp4`)](demo/chitti-demo.mp4)
+[![Chitti Live Walkthrough Preview](demo/chitti-preview.gif)](https://github.com/devadarshmay-eng/chitti/blob/main/demo/chitti-demo.mp4)
+
+- **Full-Resolution Video (GitHub):** [demo/chitti-demo.mp4](https://github.com/devadarshmay-eng/chitti/blob/main/demo/chitti-demo.mp4) ([Direct Raw Link](https://github.com/devadarshmay-eng/chitti/raw/main/demo/chitti-demo.mp4))
 
 ---
 

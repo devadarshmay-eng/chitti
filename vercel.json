@@ -1,14 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/index.py": {
-      "maxDuration": 30
+  "services": {
+    "chitti-chatbot": {
+      "root": ".",
+      "runtime": "python",
+      "entrypoint": "app.py",
+      "buildCommand": "pip install -r requirements.txt"
     }
   },
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/api/index"
+      "destination": {
+        "type": "service",
+        "service": "chitti-chatbot"
+      }
     }
   ]
 }

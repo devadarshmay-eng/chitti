@@ -183,11 +183,11 @@ A full screen-recorded walkthrough of Chitti running live (`gemini-3.5-flash-lit
 
 ## 8. Deployment Information
 
-Chitti includes production deployment configuration for **Render** and **Gunicorn**:
-- **`Procfile`:** Runs `web: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60`.
-- **`render.yaml`:** Render Blueprint defining a Python web service with `healthCheckPath: /api/health`, `AI_PROVIDER=auto`, `FLASK_ENV=production`, and `GEMINI_API_KEY` / `OPENAI_API_KEY` marked `sync: false` so secrets are entered securely in the Render dashboard.
+- **Live Deployed Application (Vercel):** https://chitti-gules.vercel.app
+- **Health Endpoint:** https://chitti-gules.vercel.app/api/health (`mode: "live"`, `provider: "gemini"`, `model: "gemini-3.5-flash-lite"`)
+- **Demo Walkthrough Video:** [demo/chitti-demo.mp4](https://github.com/devadarshmay-eng/chitti/blob/main/demo/chitti-demo.mp4)
 
-> **Current Status:** Live external Gemini AI (`gemini-3.5-flash-lite`) has been verified locally and recorded in [demo/chitti-demo.mp4](demo/chitti-demo.mp4). Public Render deployment URL is optional/pending if you also wish to host a live URL via `render.yaml`.
+Chitti is deployed on **Vercel** (Python/Flask runtime via `vercel.json`) with encrypted production environment variables (`GEMINI_API_KEY`, `GEMINI_MODEL`, `FLASK_ENV=production`) and built-in anti-abuse protections (`10` req/min/IP, `40` req/hr/IP, `250` req/day cap, `600` max output tokens, same-origin enforcement on `POST /api/chat`). Render/Gunicorn configs (`Procfile`, `render.yaml`) are also included for alternative PaaS hosting.
 
 ---
 

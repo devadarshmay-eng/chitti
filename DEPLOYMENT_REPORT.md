@@ -13,9 +13,9 @@
 | **Repository URL** | `https://github.com/devadarshmay-eng/chitti` |
 | **Repository Visibility** | `public` |
 | **Default Branch** | `main` |
-| **Hosting Provider** | `Render` (configured via `render.yaml` Blueprint and `Procfile`) |
-| **Deployment URL** | *Pending owner deployment on Render* (no Render CLI/auth present in workspace) |
-| **Deployment Status** | **GitHub Published / Render Blueprint Ready (Live PaaS Deployment Pending Owner Action)** |
+| **Hosting Provider** | `Vercel` (Python/Flask via `vercel.json`; `Procfile` & `render.yaml` also included) |
+| **Deployment URL** | `https://chitti-gules.vercel.app` |
+| **Deployment Status** | **LIVE & VERIFIED** (`mode: "live"`, `provider: "gemini"`, `model: "gemini-3.5-flash-lite"`, `ai_configured: true`) |
 
 ---
 

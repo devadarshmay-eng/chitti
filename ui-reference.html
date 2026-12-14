@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Chitti: a study and project companion</title>
+<style>
+:root{--pine:#153a31;--pine2:#21503f;--paper:#f7f9f8;--white:#fff;--ink:#17211e;--muted:#56655f;--line:#dbe3df;--gold:#e9a63a;--tint:#e8f0ec;--red:#a3362a;--serif:Charter,"Bitstream Charter","Iowan Old Style",Cambria,Georgia,serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink)}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;display:inline-flex;align-items:center;gap:8px;min-height:40px;border-radius:8px;padding:0 12px;transition:background .15s,border-color .15s}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:flex;height:100dvh}
+aside{width:272px;flex:none;background:var(--pine);color:#eef5f1;display:flex;flex-direction:column;padding:16px 12px calc(12px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:11px;font:700 23px var(--serif);padding:2px 8px 20px}
+.brand>svg{width:26px;height:26px;color:#f3efe4}
+.brand button{margin-left:auto}
+#new{border:1px solid #47705f;justify-content:center}
+aside button:hover{background:var(--pine2)}
+h2.side{font-size:13px;font-weight:500;color:#a9c2b7;padding:24px 10px 8px}
+nav{flex:1;overflow-y:auto}
+nav button{position:relative;width:100%;text-align:left;font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px;padding:0 18px 0 10px;border-radius:6px;color:#cfded7}
+nav button[aria-current]{background:var(--pine2);color:#fff;font-weight:600}
+nav button[aria-current]::after,.prompts button::after,.user::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 10px 10px 0}
+nav button[aria-current]::after{border-color:transparent var(--pine) var(--gold) transparent}
+.about{border-top:1px solid #32584a;padding:12px 8px 0;font-size:13px;color:#a9c2b7}
+.about button{font-size:13px;padding:0;text-decoration:underline;color:#eef5f1}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line);background:var(--white)}
+h1{font-size:15px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobile{display:none}
+header button:hover:enabled,.act:hover{background:var(--tint)}
+#scroll{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.col{max-width:760px;margin:auto;padding:28px 20px}
+#log.empty{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.mark{width:52px;height:52px;color:var(--pine);margin-bottom:22px}
+.mark path+path{transform-origin:17.5px 6.5px;animation:fold .6s .15s both}
+@keyframes fold{from{opacity:0;transform:translate(3px,-3px)}}
+.hello h2{font:700 clamp(30px,4vw,42px)/1.15 var(--serif);letter-spacing:-.01em;margin-bottom:14px;text-wrap:balance}
+.hello p{color:var(--muted);max-width:48ch;font-size:17px}
+.prompts{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.prompts li{border-top:1px solid var(--line)}
+.prompts button{position:relative;width:100%;height:100%;text-align:left;align-items:flex-start;padding:14px 14px 16px 6px;border-radius:0;gap:12px;font-weight:600;font-size:15px;line-height:1.4}
+.prompts button:hover{background:var(--white)}
+.prompts button::after{border-color:transparent var(--paper) var(--gold) transparent;opacity:0;transition:opacity .15s}
+.prompts button:hover::after,.prompts button:focus-visible::after{opacity:1}
+.prompts svg{color:var(--pine2);margin-top:2px}
+.prompts small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:2px}
+.user{position:relative;margin:0 0 30px auto;width:fit-content;max-width:80%;background:var(--pine);color:#fff;padding:11px 18px;border-radius:10px 0 10px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.user::after{border-color:transparent var(--paper) var(--gold) transparent}
+.bot{margin-bottom:34px;padding-left:36px;overflow-wrap:anywhere;line-height:1.68}
+.who{display:flex;align-items:center;gap:12px;margin:0 0 8px -36px;font:700 16px var(--serif);color:var(--pine)}
+.who svg{width:24px;height:24px}
+.bot p,.bot ul,.bot ol,.bot pre{margin-bottom:12px}
+.bot ul,.bot ol{padding-left:20px}
+.bot li{margin-bottom:6px;padding-left:4px}
+.bot li::marker{color:#a86f12;font-weight:700}
+.bot h3{font:700 18px var(--serif);color:var(--pine);margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.code{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px;background:var(--white)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding-left:14px;font-size:13px;color:var(--muted);background:var(--tint)}
+.bot pre{margin:0;padding:14px;overflow-x:auto;font:13.5px/1.6 ui-monospace,Consolas,monospace}
+.act{font-size:13px;color:var(--muted);margin-left:-10px}
+.bar .act{margin:0}
+.act.done{color:var(--pine);font-weight:600}
+.error{border:1px solid #e3b8b1;background:#fdf1ef;color:var(--red);border-radius:10px;padding:12px 16px;margin-bottom:24px}
+.error.stopped{background:var(--tint);border-color:var(--line);color:var(--ink)}
+.error button{border:1px solid currentColor;margin-top:8px}
+.typing{display:flex;align-items:center;color:var(--muted);font-size:14px}
+.writing .who svg path+path{animation:b .6s infinite alternate}
+@keyframes b{to{opacity:.15}}
+.enter{animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.composer{padding:0 20px calc(10px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:auto}
+.box{display:flex;align-items:flex-end;gap:8px;background:var(--white);border:1px solid #b9c8c1;border-radius:14px;padding:6px}
+.box:focus-within{border-color:var(--pine);box-shadow:0 0 0 3px #153a3122}
+.box.bad{border-color:var(--red)}
+textarea{flex:1;min-width:0;border:0;background:none;resize:none;outline:0;padding:8px 10px;max-height:140px;line-height:1.5}
+textarea:focus-visible{outline:0}
+#send{background:var(--pine);color:#fff;width:42px;height:42px;justify-content:center;padding:0}
+#send:hover{background:var(--pine2)}
+#send:active{transform:scale(.93)}
+#send.idle{background:var(--tint);color:var(--muted)}
+#send{transition:background .15s,color .15s,transform .1s}
+.note{font-size:12.5px;color:var(--muted);text-align:center;padding-top:6px}
+#warn{color:var(--red)}
+#shade{position:fixed;inset:0;background:#0b1c1777;z-index:2;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+dialog{margin:auto;border:0;border-radius:14px;padding:22px;max-width:min(360px,90vw);color:var(--ink)}
+dialog::backdrop{background:#0b1c1788}
+dialog div{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+dialog button{border:1px solid var(--line)}
+dialog .danger{background:var(--red);border-color:var(--red);color:#fff}
+#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:6px 14px;border-radius:8px;font-size:14px;z-index:4;width:max-content;max-width:90vw}
+#toast:empty{display:none}
+@media(max-width:760px){
+ .mobile{display:inline-flex}
+ aside{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:3;padding-top:calc(16px + env(safe-area-inset-top));transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s}
+ aside.open{transform:none;visibility:visible}
+ button{min-height:44px;min-width:44px}
+ .col{padding:20px 16px}.composer{padding-left:10px;padding-right:10px}
+ .prompts{grid-template-columns:1fr;margin-top:24px}.mark{width:42px;height:42px;margin-bottom:16px}
+ .user{max-width:90%}.bot{padding-left:0}.who{margin-left:0}
+ textarea{font-size:16px}
+ header{padding-left:8px;padding-right:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg hidden>
+ <symbol id="logo" viewBox="0 0 24 24"><path d="M3 3h11l7 7v11H3z" fill="currentColor" stroke="none"/><path d="M14 3v7h7z" fill="#e9a63a" stroke="none"/></symbol>
+</svg>
+<div id="app">
+ <aside id="side" aria-label="Conversations">
+  <div class="brand"><svg><use href="#logo"/></svg>Chitti<button class="mobile" id="close" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button id="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New conversation</button>
+  <h2 class="side">History</h2>
+  <nav id="history"></nav>
+  <div class="about">A study and project companion, built for an AI Interest Group selection.<br><button id="fail">Simulate a failed reply</button></div>
+ </aside>
+ <div id="shade" hidden></div>
+ <main id="main">
+  <header>
+   <button class="mobile" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <h1 id="title"></h1>
+   <button id="clear"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Clear</button>
+  </header>
+  <div id="scroll"><div class="col" id="log"></div></div>
+  <form class="composer" id="form" novalidate>
+   <div class="box" id="box">
+    <textarea id="input" rows="1" maxlength="4000" aria-label="Message Chitti" aria-describedby="warn" placeholder="Ask a question"></textarea>
+    <button id="send" aria-label="Send message"></button>
+   </div>
+   <p class="note" id="warn" role="alert" hidden>Type a message before sending.</p>
+   <p class="note">Prototype: replies are pre-written samples, not live AI.</p>
+  </form>
+ </main>
+</div>
+<dialog id="confirm" aria-labelledby="ct">
+ <h2 id="ct" style="font-size:17px">Clear this conversation?</h2>
+ <p>Its messages will be removed. This can’t be undone.</p>
+ <form method="dialog"><div><button value="no">Keep messages</button><button value="yes" class="danger">Clear conversation</button></div></form>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const ic=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const SEND=ic("M12 19V5M6 11l6-6 6 6"),STOP=ic("M7 7h10v10H7z"),COPY=ic("M9 9h11v11H9zM5 15H4V4h11v1");
+const MARK=`<svg aria-hidden="true"><use href="#logo"/></svg>`,WHO=`<div class="who">${MARK}Chitti</div>`,CHECK=ic("M5 12l5 5 9-10");
+const PROMPTS=[
+ ["Explain how a neural network learns","A plain-language walkthrough","M5 6h.01M5 18h.01M12 12h.01M19 12h.01M5 6l7 6-7 6M12 12h7"],
+ ["Make me a 6-week AI study roadmap","A longer, structured plan","M4 6h16M4 12h11M4 18h7"],
+ ["Suggest a beginner AI project","Ideas you can finish and demo","M4 20l4-1L19 8l-3-3L5 16z"],
+ ["Help me debug a Python error","Read a traceback step by step","M8 8l-4 4 4 4M16 8l4 4-4 4"]
+];
+const REPLIES=[
+[/neural|learn(s|ing)? /i,`A neural network learns by guessing, measuring how wrong the guess was, and adjusting.
+
+1. **Forward pass:** input flows through layers of weighted sums to produce a prediction.
+2. **Loss:** a function scores the gap between the prediction and the correct answer.
+3. **Backpropagation:** the network works out how much each weight contributed to that error.
+4. **Update:** each weight moves slightly in the direction that reduces the loss.
+
+Repeat this over many examples and the weights settle into useful patterns.`],
+[/roadmap|plan|week/i,`This plan assumes about 6 hours a week and basic Python.
+
+### Week 1: Data handling
+- Learn NumPy arrays and pandas tables.
+- Clean one small public dataset and write down what you fixed.
+
+### Week 2: Core ideas
+- Study features, labels, and train and test splits.
+- Fit a linear regression and explain its error in your own words.
+
+### Week 3: Classification
+- Try logistic regression and decision trees.
+- Compare accuracy, precision and recall on the same data.
+
+### Week 4: Neural networks
+- Build a tiny network for handwritten digits.
+- Plot training and validation loss to spot overfitting.
+
+### Week 5: Language models
+- Learn what tokens, embeddings and context windows are.
+- Test how changing a prompt changes the output.
+
+### Week 6: Ship something
+- Pick one narrow problem and build a small demo.
+- Write a README covering what works, what fails and why.
+
+**Checkpoint:** if you can explain your project's mistakes, you have learned more than a high accuracy score shows.`],
+[/project|idea/i,`Three projects small enough to finish:
+
+- **Notes quiz maker:** turn your lecture notes into practice questions.
+- **Plant leaf checker:** classify healthy and damaged leaves with a pretrained model.
+- **Campus FAQ search:** find the closest answer using text embeddings.
+
+Start with the FAQ search. It is useful, easy to demo and needs no model training.`],
+[/debug|python|error/i,`Read the traceback from the bottom: the last line names the error, and the lines above show where it happened.
+
+\`\`\`python
+scores = []
+average = sum(scores) / len(scores)  # ZeroDivisionError
+
+average = sum(scores) / len(scores) if scores else 0
+\`\`\`
+
+Paste your traceback and the few lines around it to work through your own case.`]
+];
+const FALLBACK=`This prototype has only a few sample answers, so it can't respond to that yet. Try one of the suggested topics: neural networks, a study roadmap, project ideas or Python debugging.`;
+let data={list:[{id:"s",title:"Suggest a beginner AI project",msgs:[{r:"u",t:"Suggest a beginner AI project"},{r:"a",t:REPLIES[2][1]}]},{id:"n",title:"New conversation",msgs:[]}],cur:"n"};
+try{const s=JSON.parse(localStorage.getItem("chitti-v1"));if(s&&s.list.length)data=s}catch(e){}
+const timers={};let failNext=false,toastT;
+const cur=()=>data.list.find(c=>c.id===data.cur)||data.list[0];
+const save=()=>{try{localStorage.setItem("chitti-v1",JSON.stringify(data))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+function md(t){
+ return t.split("```").map((part,i)=>{
+  if(i%2){const g=part.match(/^(\w+)\n/),code=(g?part.slice(g[0].length):part).trim();return `<div class="code"><div class="bar"><span>${g?g[1]:"code"}</span><button class="act" data-code>${COPY}<span>Copy code</span></button></div><pre tabindex="0"><code>${esc(code)}</code></pre></div>`}
+  let out="",list="";
+  const end=()=>{if(list)out+=`</${list}>`;list=""};
+  for(const l of part.split("\n")){
+   const m=l.match(/^(-|\d+\.) (.*)/);
+   if(m){const tag=m[1]==="-"?"ul":"ol";if(list!==tag){end();out+=`<${tag}>`;list=tag}out+=`<li>${inline(m[2])}</li>`;continue}
+   end();
+   if(l.startsWith("### "))out+=`<h3>${inline(l.slice(4))}</h3>`;
+   else if(l.trim())out+=`<p>${inline(l)}</p>`;
+  }
+  end();return out;
+ }).join("");
+}
+function render(toLast){
+ const c=cur(),busy=!!timers[c.id],last=c.msgs[c.msgs.length-1];
+ $("title").textContent=c.title;
+ $("clear").disabled=!c.msgs.length;
+ $("send").innerHTML=busy?STOP:SEND;
+ $("send").setAttribute("aria-label",busy?"Stop reply":"Send message");
+ $("history").innerHTML=data.list.map(x=>`<button data-id="${x.id}"${x.id===c.id?' aria-current="true"':""}>${esc(x.title)}</button>`).join("");
+ let h=c.msgs.map((m,i)=>m.r==="u"?`<div class="user">${esc(m.t)}</div>`:`<article class="bot" aria-label="Chitti reply">${WHO}${md(m.t)}<button class="act" data-copy="${i}">${COPY}<span>Copy</span></button></article>`).join("");
+ if(!c.msgs.length)h=`<section class="hello"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true">${document.querySelector("#logo").innerHTML}</svg><h2>What are you trying to figure out?</h2><p>Chitti helps students explore AI, learn technical ideas and shape projects. Start with a question or pick one below.</p><ul class="prompts">${PROMPTS.map((p,i)=>`<li><button data-prompt="${i}">${ic(p[2])}<span>${p[0]}<small>${p[1]}</small></span></button></li>`).join("")}</ul></section>`;
+ if(busy)h+=`<div class="bot writing">${WHO}<div class="typing" role="status">Writing a reply…</div></div>`;
+ else if(last&&last.r==="u")h+=`<div class="error${c.stopped?" stopped":""}" role="alert"><strong>${c.stopped?"You stopped this reply.":"No reply was received."}</strong><br>Your message is saved. Try sending it again.<br><button data-retry>Retry</button></div>`;
+ $("log").innerHTML=h;
+ $("log").classList.toggle("empty",!c.msgs.length);
+ idle();
+ const s=$("scroll"),bots=$("log").querySelectorAll("article");
+ if(toLast&&bots.length)s.scrollTop+=bots[bots.length-1].getBoundingClientRect().top-s.getBoundingClientRect().top-12;
+ else s.scrollTop=c.msgs.length?s.scrollHeight:0;
+}
+function idle(){$("send").classList.toggle("idle",!timers[cur().id]&&!$("input").value.trim())}
+function play(){const l=$("log");l.classList.remove("enter");void l.offsetWidth;l.classList.add("enter")}
+function reply(c,retry){
+ c.stopped=false;
+ const q=c.msgs[c.msgs.length-1].t,fail=failNext||(!retry&&q.trim()==="/error");
+ failNext=false;
+ timers[c.id]=setTimeout(()=>{
+  delete timers[c.id];
+  if(!fail){const hit=REPLIES.find(r=>r[0].test(q));c.msgs.push({r:"a",t:hit?hit[1]:FALLBACK});save()}
+  if(data.cur===c.id)render(!fail);
+ },1300);
+ render();
+}
+function stop(id){clearTimeout(timers[id]);delete timers[id]}
+function send(text){
+ const c=cur(),t=text.trim();
+ if(timers[c.id])return toast("Wait for this reply or stop it first");
+ $("warn").hidden=!!t;$("box").classList.toggle("bad",!t);$("input").setAttribute("aria-invalid",!t);
+ if(!t)return $("input").focus();
+ if(!c.msgs.length)c.title=t.slice(0,44);
+ c.msgs.push({r:"u",t});data.list=[c,...data.list.filter(x=>x!==c)];
+ $("input").value="";grow();save();reply(c);play();
+}
+function toast(t){$("toast").textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>$("toast").textContent="",2500)}
+function grow(){const i=$("input");i.style.height="auto";i.style.height=i.scrollHeight+"px"}
+function drawer(open){
+ $("side").classList.toggle("open",open);$("shade").hidden=!open;$("main").inert=open;
+ $("menu").setAttribute("aria-expanded",open);
+ if(open)setTimeout(()=>$("close").focus(),220);
+}
+async function copy(btn){
+ const code="code" in btn.dataset;
+ const text=code?btn.closest(".code").querySelector("code").textContent:cur().msgs[btn.dataset.copy].t.replace(/\*\*|^### |```\w*\n?/gm,"");
+ let ok=true;
+ try{await navigator.clipboard.writeText(text)}catch(e){
+  const a=document.createElement("textarea");a.value=text;document.body.append(a);a.select();
+  ok=document.execCommand("copy");a.remove();
+ }
+ if(!ok)return toast("Copy failed. Select the text and copy it manually.");
+ btn.classList.add("done");btn.innerHTML=CHECK+"<span>Copied</span>";toast(code?"Code copied":"Reply copied");
+ setTimeout(()=>{btn.classList.remove("done");btn.innerHTML=COPY+`<span>${code?"Copy code":"Copy"}</span>`},1800);
+}
+$("form").onsubmit=e=>{e.preventDefault();const c=cur();if(timers[c.id]){stop(c.id);c.stopped=true;save();render()}else send($("input").value)};
+$("input").oninput=()=>{grow();idle();$("warn").hidden=true;$("box").classList.remove("bad");$("input").removeAttribute("aria-invalid")};
+$("input").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();send($("input").value)}};
+$("log").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.prompt)send(PROMPTS[b.dataset.prompt][0]);
+ else if(b.dataset.copy||"code" in b.dataset)copy(b);
+ else if("retry" in b.dataset)reply(cur(),true);
+};
+$("history").onclick=e=>{const b=e.target.closest("button");if(!b)return;data.cur=b.dataset.id;save();drawer(false);render();play()};
+$("new").onclick=()=>{
+ let c=data.list.find(x=>!x.msgs.length);
+ if(!c){c={id:String(Date.now()),title:"New conversation",msgs:[]};data.list.unshift(c)}
+ data.cur=c.id;save();drawer(false);render();play();$("input").focus();
+};
+$("clear").onclick=()=>{$("confirm").returnValue="";$("confirm").showModal()};
+$("confirm").onclose=()=>{if($("confirm").returnValue!=="yes")return;const c=cur();stop(c.id);c.msgs=[];c.title="New conversation";save();render();toast("Conversation cleared")};
+$("fail").onclick=()=>{failNext=true;drawer(false);toast("Your next message will show the error state")};
+$("menu").onclick=()=>drawer(true);
+$("close").onclick=$("shade").onclick=()=>{drawer(false);$("menu").focus()};
+document.onkeydown=e=>{if(e.key==="Escape"&&$("side").classList.contains("open")){drawer(false);$("menu").focus()}};
+matchMedia("(max-width:760px)").onchange=()=>drawer(false);
+if(window.visualViewport)visualViewport.onresize=()=>{if(visualViewport.scale===1)$("app").style.height=visualViewport.height+"px"};
+render();
+</script>
+</body>
+</html>

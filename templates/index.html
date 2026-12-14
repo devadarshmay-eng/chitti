@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Chitti: a study and project companion</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<svg hidden>
+ <symbol id="logo" viewBox="0 0 24 24"><path d="M3 3h11l7 7v11H3z" fill="currentColor" stroke="none"/><path d="M14 3v7h7z" fill="#e9a63a" stroke="none"/></symbol>
+</svg>
+<div id="app">
+ <aside id="side" aria-label="Conversations">
+  <div class="brand"><svg><use href="#logo"/></svg>Chitti<button class="mobile" id="close" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button id="new"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New conversation</button>
+  <h2 class="side">History</h2>
+  <nav id="history"></nav>
+  <div class="about">A study and project companion, built for an AI Interest Group selection.<br><button id="fail">Simulate a failed reply</button></div>
+ </aside>
+ <div id="shade" hidden></div>
+ <main id="main">
+  <header>
+   <button class="mobile" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <h1 id="title"></h1>
+   <button id="clear"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>Clear</button>
+  </header>
+  <div id="scroll"><div class="col" id="log"></div></div>
+  <form class="composer" id="form" novalidate>
+   <div class="box" id="box">
+    <textarea id="input" rows="1" maxlength="4000" aria-label="Message Chitti" aria-describedby="warn" placeholder="Ask a question"></textarea>
+    <button id="send" aria-label="Send message"></button>
+   </div>
+   <p class="note" id="warn" role="alert" hidden>Type a message before sending.</p>
+   <p class="note" id="mode-note">Checking connection…</p>
+  </form>
+ </main>
+</div>
+<dialog id="confirm" aria-labelledby="ct">
+ <h2 id="ct" style="font-size:17px">Clear this conversation?</h2>
+ <p>Its messages will be removed. This can’t be undone.</p>
+ <form method="dialog"><div><button value="no">Keep messages</button><button value="yes" class="danger">Clear conversation</button></div></form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

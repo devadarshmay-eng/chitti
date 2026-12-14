@@ -34,7 +34,7 @@ def test_health_live_gemini_mode():
             "TESTING": True,
             "AI_PROVIDER": "auto",
             "GEMINI_API_KEY": "test-gemini-key",
-            "GEMINI_MODEL": "gemini-2.5-flash",
+            "GEMINI_MODEL": "gemini-3.5-flash-lite",
             "OPENAI_API_KEY": "",
         }
     )
@@ -43,7 +43,7 @@ def test_health_live_gemini_mode():
     data = resp.get_json()
     assert data["mode"] == "live"
     assert data["provider"] == "gemini"
-    assert data["model"] == "gemini-2.5-flash"
+    assert data["model"] == "gemini-3.5-flash-lite"
     assert data["ai_configured"] is True
 
 

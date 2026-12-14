@@ -46,7 +46,7 @@ def load_config(overrides: Mapping[str, Any] | None = None) -> dict[str, Any]:
         "MAX_CONVERSATION_ID_LENGTH": MAX_CONVERSATION_ID_LENGTH,
         "AI_PROVIDER": ai_provider,
         "GEMINI_API_KEY": os.getenv("GEMINI_API_KEY", "").strip(),
-        "GEMINI_MODEL": os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
+        "GEMINI_MODEL": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite",
         "OPENAI_API_KEY": os.getenv("OPENAI_API_KEY", "").strip(),
         "OPENAI_BASE_URL": (
             os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")

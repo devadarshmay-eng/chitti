@@ -37,7 +37,7 @@ def resolve_provider(config: Mapping[str, Any]) -> tuple[str, str, str, bool]:
     setting = str(config.get("AI_PROVIDER", "auto")).strip().lower()
     gemini_key = str(config.get("GEMINI_API_KEY", "")).strip()
     openai_key = str(config.get("OPENAI_API_KEY", "")).strip()
-    gemini_model = str(config.get("GEMINI_MODEL", "gemini-2.5-flash"))
+    gemini_model = str(config.get("GEMINI_MODEL", "gemini-3.5-flash-lite"))
     openai_model = str(config.get("OPENAI_MODEL", "gpt-4o-mini"))
 
     if setting == "local":
@@ -77,7 +77,7 @@ def _call_gemini(
 ) -> dict[str, str]:
     """Call Google Gemini generateContent REST API."""
     api_key = str(config.get("GEMINI_API_KEY", "")).strip()
-    model = str(config.get("GEMINI_MODEL", "gemini-2.5-flash"))
+    model = str(config.get("GEMINI_MODEL", "gemini-3.5-flash-lite"))
     timeout = float(config.get("AI_TIMEOUT_SECONDS", 25.0))
 
     if not api_key:

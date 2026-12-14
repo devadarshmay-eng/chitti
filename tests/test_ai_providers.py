@@ -33,7 +33,7 @@ def test_gemini_provider_success(monkeypatch):
             "TESTING": True,
             "AI_PROVIDER": "gemini",
             "GEMINI_API_KEY": "secret-gemini-key",
-            "GEMINI_MODEL": "gemini-2.5-flash",
+            "GEMINI_MODEL": "gemini-3.5-flash-lite",
             "AI_TIMEOUT_SECONDS": 15,
         }
     )
@@ -53,10 +53,10 @@ def test_gemini_provider_success(monkeypatch):
     assert data["reply"] == "Here is how **gradient descent** works."
     assert data["mode"] == "live"
     assert data["provider"] == "gemini"
-    assert data["model"] == "gemini-2.5-flash"
+    assert data["model"] == "gemini-3.5-flash-lite"
     assert data["conversation_id"] == "conv-1"
 
-    assert "gemini-2.5-flash:generateContent" in captured["url"]
+    assert "gemini-3.5-flash-lite:generateContent" in captured["url"]
     assert captured["headers"]["x-goog-api-key"] == "secret-gemini-key"
     assert captured["timeout"] == 15.0
     assert len(captured["json"]["contents"]) == 3

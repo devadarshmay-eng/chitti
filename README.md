@@ -172,6 +172,11 @@ For the full multi-viewport overview (`1440px`, `1280px`, `768px`, `390px`, `360
 
 ![Chitti Multi-Viewport Contact Sheet](qa/screenshots/contact-sheet.png)
 
+### Live Walkthrough Video
+A full screen-recorded walkthrough of Chitti running live (`gemini-3.5-flash-lite`)—covering starter prompts, multi-turn conversation, Python code copying, history switching, error/retry recovery, clear dialog, and mobile drawer responsiveness—is available in the repository:
+
+- [Watch / Download Demo Video (`demo/chitti-demo.mp4`)](demo/chitti-demo.mp4)
+
 ---
 
 ## 8. Deployment Information
@@ -180,7 +185,7 @@ Chitti includes production deployment configuration for **Render** and **Gunicor
 - **`Procfile`:** Runs `web: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60`.
 - **`render.yaml`:** Render Blueprint defining a Python web service with `healthCheckPath: /api/health`, `AI_PROVIDER=auto`, `FLASK_ENV=production`, and `GEMINI_API_KEY` / `OPENAI_API_KEY` marked `sync: false` so secrets are entered securely in the Render dashboard.
 
-> **Current Status:** Live public deployment URL and live external AI API verification are **pending owner deployment and API key configuration** in the target Render/GitHub environment.
+> **Current Status:** Live external Gemini AI (`gemini-3.5-flash-lite`) has been verified locally and recorded in [demo/chitti-demo.mp4](demo/chitti-demo.mp4). Public Render deployment URL is optional/pending if you also wish to host a live URL via `render.yaml`.
 
 ---
 
@@ -218,6 +223,8 @@ chitti/
 │   └── test_demo_mode.py       # Local Demonstration Mode & multi-turn context tests
 ├── qa/
 │   └── screenshots/            # Desktop, tablet, mobile, and interactive state screenshots
+├── demo/
+│   └── chitti-demo.mp4         # Recorded live walkthrough video (desktop + mobile UI)
 ├── README.md                   # Project documentation (this file)
 ├── CHANGELOG.md                # Versioned project milestones
 ├── PROJECT_REQUIREMENTS.md     # Source-of-truth task requirements
